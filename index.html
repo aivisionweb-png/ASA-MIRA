@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>CASA MIRA — Interior Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --paper: #fbf9f5;
+      --brown: #604838;
+      --dark: #2e2924;
+      --terracotta: #b86f54;
+      --olive: #777a59;
+      --line: #d9d0c4;
+      --muted: #81776e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* NAV */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 5vw;
+      background: rgba(245,240,232,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(96,72,56,.12);
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      letter-spacing: .05em;
+      font-weight: 600;
+    }
+
+    .logo span {
+      color: var(--terracotta);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 34px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .navlinks a {
+      position: relative;
+    }
+
+    .navlinks a::after {
+      content: "";
+      position: absolute;
+      bottom: -7px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--terracotta);
+      transition: .3s;
+    }
+
+    .navlinks a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      border: 1px solid var(--brown);
+      padding: 12px 19px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      transition: .3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--brown);
+      color: white;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      padding: 150px 5vw 70px;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding-right: 30px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 11px;
+      color: var(--terracotta);
+      margin-bottom: 28px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 35px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(58px, 7vw, 105px);
+      line-height: .91;
+      font-weight: 500;
+      letter-spacing: -.055em;
+    }
+
+    h1 em {
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .hero-text {
+      max-width: 420px;
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      margin-top: 36px;
+    }
+
+    .primary-btn {
+      padding: 15px 23px;
+      background: var(--brown);
+      color: white;
+      border: 1px solid var(--brown);
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .primary-btn:hover {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .secondary-btn {
+      padding: 15px 23px;
+      border: 1px solid var(--brown);
+      cursor: pointer;
+      background: transparent;
+      transition: .3s;
+    }
+
+    .secondary-btn:hover {
+      background: white;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      height: 680px;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: -30px;
+      bottom: 38px;
+      background: var(--paper);
+      padding: 20px 25px;
+      width: 210px;
+      box-shadow: 0 15px 40px rgba(60,40,20,.12);
+    }
+
+    .hero-tag small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: 9px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .hero-tag strong {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      font-weight: 500;
+    }
+
+    /* INTRO */
+
+    .intro {
+      background: var(--paper);
+      padding: 125px 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .section-number {
+      font-size: 11px;
+      color: var(--terracotta);
+      letter-spacing: .18em;
+      margin-bottom: 20px;
+    }
+
+    .intro h2,
+    .projects-head h2,
+    .process h2,
+    .contact h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -.04em;
+    }
+
+    .intro h2 em {
+      color: var(--olive);
+    }
+
+    .intro-copy {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+      margin-top: 30px;
+      max-width: 500px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+    }
+
+    .stat {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat:nth-child(odd) {
+      border-right: 1px solid var(--line);
+      padding-right: 25px;
+    }
+
+    .stat:nth-child(even) {
+      padding-left: 25px;
+    }
+
+    .stat strong {
+      font-family: "Playfair Display", serif;
+      font-size: 37px;
+      font-weight: 500;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .intro-photo {
+      height: 600px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+      padding: 125px 5vw;
+    }
+
+    .projects-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 50px;
+    }
+
+    .projects-head p {
+      max-width: 320px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 10px 17px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: .25s;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: var(--brown);
+      color: white;
+      border-color: var(--brown);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .project {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .project:nth-child(1) {
+      grid-column: span 7;
+    }
+
+    .project:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    .project:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    .project:nth-child(4) {
+      grid-column: span 7;
+    }
+
+    .project-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      transition: transform .7s cubic-bezier(.2,.7,.2,1);
+    }
+
+    .project:nth-child(2) .project-img,
+    .project:nth-child(3) .project-img {
+      height: 390px;
+    }
+
+    .project:hover .project-img {
+      transform: scale(1.045);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px;
+      color: white;
+      background: linear-gradient(transparent, rgba(20,15,10,.8));
+      padding-top: 90px;
+    }
+
+    .project-info small {
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 9px;
+    }
+
+    .project-info h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      font-weight: 500;
+      margin-top: 5px;
+    }
+
+    /* BEFORE AFTER */
+
+    .transformation {
+      background: var(--brown);
+      color: white;
+      padding: 120px 8vw;
+    }
+
+    .trans-head {
+      text-align: center;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .trans-head .section-number {
+      color: #d89b83;
+    }
+
+    .trans-head h2 {
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: clamp(42px, 5vw, 70px);
+      line-height: 1;
+    }
+
+    .trans-head p {
+      color: #d8cbc2;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .comparison {
+      max-width: 1000px;
+      height: 560px;
+      margin: 65px auto 0;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .comparison img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .after {
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: white;
+      transform: translateX(-50%);
+    }
+
+    .slider-button {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: var(--brown);
+      color: white;
+      cursor: ew-resize;
+      font-size: 17px;
+    }
+
+    .label {
+      position: absolute;
+      top: 20px;
+      padding: 9px 13px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      background: rgba(0,0,0,.4);
+    }
+
+    .label.before-label {
+      left: 20px;
+    }
+
+    .label.after-label {
+      right: 20px;
+    }
+
+    /* PROCESS */
+
+    .process {
+      padding: 125px 8vw;
+      background: var(--paper);
+    }
+
+    .process-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 65px;
+    }
+
+    .process-top p {
+      color: var(--muted);
+      max-width: 330px;
+      line-height: 1.7;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .step {
+      padding: 30px 25px 0 0;
+      border-right: 1px solid var(--line);
+      min-height: 220px;
+    }
+
+    .step:not(:first-child) {
+      padding-left: 25px;
+    }
+
+    .step:last-child {
+      border-right: 0;
+    }
+
+    .step-num {
+      color: var(--terracotta);
+      font-size: 12px;
+      letter-spacing: .15em;
+    }
+
+    .step h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin: 28px 0 14px;
+    }
+
+    .step p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    /* TESTIMONIAL */
+
+    .quote {
+      padding: 120px 10vw;
+      background: #e8ded0;
+      text-align: center;
+    }
+
+    .quote-mark {
+      font-family: "Playfair Display", serif;
+      color: var(--terracotta);
+      font-size: 75px;
+      line-height: .5;
+    }
+
+    .quote blockquote {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(28px, 4vw, 50px);
+      line-height: 1.25;
+      max-width: 900px;
+      margin: 35px auto;
+      font-weight: 500;
+    }
+
+    .quote cite {
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      font-style: normal;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+
+    .contact {
+      padding: 130px 8vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      background: var(--cream);
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 430px;
+      margin-top: 25px;
+    }
+
+    .contact-details {
+      margin-top: 40px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-details div {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 17px;
+    }
+
+    .contact-details small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      font-size: 9px;
+      margin-bottom: 5px;
+    }
+
+    .contact-form {
+      background: var(--paper);
+      padding: 45px;
+    }
+
+    .field {
+      margin-bottom: 24px;
+    }
+
+    .field label {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 9px;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      padding: 12px 0;
+      outline: none;
+      font-family: inherit;
+      color: var(--dark);
+    }
+
+    .field textarea {
+      height: 90px;
+      resize: none;
+    }
+
+    .submit {
+      width: 100%;
+      padding: 16px;
+      background: var(--brown);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .submit:hover {
+      background: var(--terracotta);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--brown);
+      color: white;
+      padding: 55px 5vw 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      padding-bottom: 45px;
+    }
+
+    .footer-logo {
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+    }
+
+    .footer-logo span {
+      color: #d9967c;
+    }
+
+    .footer-top p {
+      color: #d0c4bb;
+      max-width: 300px;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.18);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: #c9bdb4;
+      font-size: 11px;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 900px) {
+
+      nav {
+        padding: 20px;
+      }
+
+      .navlinks {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 130px 6vw 50px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      .hero-image-wrap {
+        height: 500px;
+      }
+
+      .hero-tag {
+        left: 15px;
+      }
+
+      .intro,
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 90px 6vw;
+      }
+
+      .intro-photo {
+        height: 450px;
+      }
+
+      .projects {
+        padding: 90px 6vw;
+      }
+
+      .projects-head,
+      .process-top {
+        display: block;
+      }
+
+      .projects-head p,
+      .process-top p {
+        margin-top: 20px;
+      }
+
+      .project-grid {
+        display: block;
+      }
+
+      .project {
+        margin-bottom: 25px;
+      }
+
+      .project-img,
+      .project:nth-child(2) .project-img,
+      .project:nth-child(3) .project-img {
+        height: 430px;
+      }
+
+      .transformation,
+      .process {
+        padding: 90px 6vw;
+      }
+
+      .comparison {
+        height: 430px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .step {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .contact-form {
+        padding: 30px;
+      }
+
+      .footer-top {
+        display: block;
+      }
+
+      .footer-top p {
+        margin-top: 20px;
+      }
+
+      .footer-bottom {
+        display: block;
+        line-height: 2;
+      }
+    }
+
+    @media(max-width: 560px) {
+
+      h1 {
+        font-size: 58px;
+      }
+
+      .hero-image-wrap {
+        height: 420px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step,
+      .step:not(:first-child) {
+        padding: 25px 0;
+        border-right: 0;
+      }
+
+      .comparison {
+        height: 350px;
+      }
+
+      .quote {
+        padding: 90px 6vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <a href="#" class="logo">CASA <span>MIRA</span></a>
+
+    <div class="navlinks">
+      <a href="#studio">Studio</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <a href="#contact" class="nav-cta">Start a Project</a>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-copy">
+
+      <div class="eyebrow">
+        Interior Architecture · Ahmedabad
+      </div>
+
+      <h1>
+        Spaces<br>
+        with a<br>
+        <em>soul.</em>
+      </h1>
+
+      <p class="hero-text">
+        CASA MIRA is an independent interior studio creating
+        warm, thoughtful spaces where architecture, material and
+        everyday life come together.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="primary-btn">Explore Projects</a>
+        <a href="#contact" class="secondary-btn">Work With Us</a>
+      </div>
+
+    </div>
+
+    <div class="hero-image-wrap">
+
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=90"
+        alt="Luxury interior"
+      >
+
+      <div class="hero-tag">
+        <small>Featured Residence</small>
+        <strong>The Courtyard House</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STUDIO -->
+
+  <section class="intro" id="studio">
+
+    <div>
+
+      <div class="section-number">01 — THE STUDIO</div>
+
+      <h2>
+        Designed for<br>
+        <em>living.</em>
+      </h2>
+
+      <p class="intro-copy">
+        We believe the best interiors don't simply look beautiful.
+        They feel right. From natural materials and soft light to
+        carefully considered furniture, every CASA MIRA project
+        is designed around the people who inhabit it.
+      </p>
+
+      <div class="stats">
+
+        <div class="stat">
+          <strong>28</strong>
+          <span>Projects completed</span>
+        </div>
+
+        <div class="stat">
+          <strong>09</strong>
+          <span>Years of experience</span>
+        </div>
+
+        <div class="stat">
+          <strong>06</strong>
+          <span>Cities across India</span>
+        </div>
+
+        <div class="stat">
+          <strong>14</strong>
+          <span>Design awards</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <img
+      class="intro-photo"
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=90"
+      alt="Interior detail"
+    >
+
+  </section>
+
+
+  <!-- PROJECTS -->
+
+  <section class="projects" id="projects">
+
+    <div class="projects-head">
+
+      <div>
+        <div class="section-number">02 — SELECTED WORK</div>
+
+        <h2>
+          A few<br>
+          <em>stories.</em>
+        </h2>
+      </div>
+
+      <p>
+        Residential interiors, hospitality spaces and
+        thoughtfully designed places made to last.
+      </p>
+
+    </div>
+
+
+    <div class="filters">
+
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="residential">Residential</button>
+      <button class="filter" data-filter="hospitality">Hospitality</button>
+      <button class="filter" data-filter="workspace">Workspace</button>
+
+    </div>
+
+
+    <div class="project-grid">
+
+      <article class="project" data-category="residential">
+
+        <img
+          class="project-img"
+          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1500&q=90"
+        >
+
+        <div class="project-info">
+          <small>Residential · Ahmedabad</small>
+          <h3>The Courtyard House</h3>
+        </div>
+
+      </article>
+
+
+      <article class="project" data-category="hospitality">
+
+        <img
+          class="project-img"
+          src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=90"
+        >
+
+        <div class="project-info">
+          <small>Hospitality · Goa</small>
+          <h3>Casa Verde</h3>
+        </div>
+
+      </article>
+
+
+      <article class="project" data-category="workspace">
+
+        <img
+          class="project-img"
+          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=90"
+        >
+
+        <div class="project-info">
+          <small>Workspace · Mumbai</small>
+          <h3>Studio 27</h3>
+        </div>
+
+      </article>
+
+
+      <article class="project" data-category="residential">
+
+        <img
+          class="project-img"
+          src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1500&q=90"
+        >
+
+        <div class="project-info">
+          <small>Residential · Udaipur</small>
+          <h3>Desert Light</h3>
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRANSFORMATION -->
+
+  <section class="transformation">
+
+    <div class="trans-head">
+
+      <div class="section-number">03 — THE TRANSFORMATION</div>
+
+      <h2>
+        From ordinary<br>
+        to extraordinary.
+      </h2>
+
+      <p>
+        Drag the slider and see how thoughtful design
+        can completely transform a space.
+      </p>
+
+    </div>
+
+
+    <div class="comparison" id="comparison">
+
+      <img
+        src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=90"
+        alt="Before"
+      >
+
+      <div class="after" id="after">
+
+        <img
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=90"
+          alt="After"
+        >
+
+      </div>
+
+      <span class="label before-label">Before</span>
+      <span class="label after-label">After</span>
+
+      <div class="slider-line" id="sliderLine"></div>
+
+      <button class="slider-button" id="sliderButton">
+        ↔
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- PROCESS -->
+
+  <section class="process" id="process">
+
+    <div class="process-top">
+
+      <div>
+
+        <div class="section-number">04 — OUR PROCESS</div>
+
+        <h2>
+          From idea<br>
+          to <em>home.</em>
+        </h2>
+
+      </div>
+
+      <p>
+        A simple, transparent design journey with
+        plenty of room for collaboration.
+      </p>
+
+    </div>
+
+
+    <div class="steps">
+
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Discover</h3>
+        <p>
+          We understand your lifestyle, needs,
+          taste and the story behind your space.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>Imagine</h3>
+        <p>
+          Concepts, moodboards, materials and
+          spatial ideas bring the vision to life.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Refine</h3>
+        <p>
+          Every detail is developed with precision,
+          from furniture to lighting and finishes.
+        </p>
+      </div>
+
+      <div class="step">
+        <span class="step-num">04</span>
+        <h3>Build</h3>
+        <p>
+          We coordinate the execution and turn
+          the design into a finished, lived-in space.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- QUOTE -->
+
+  <section class="quote">
+
+    <div class="quote-mark">“</div>
+
+    <blockquote>
+      Our home finally feels like
+      it belongs to us.
+    </blockquote>
+
+    <cite>
+      — Rhea & Arjun · Ahmedabad
+    </cite>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="contact-copy">
+
+      <div class="section-number">05 — START SOMETHING</div>
+
+      <h2>
+        Let's make<br>
+        <em>space.</em>
+      </h2>
+
+      <p>
+        Tell us a little about your project.
+        Whether it's a new home, a renovation,
+        restaurant or workspace — we'd love to hear about it.
+      </p>
+
+      <div class="contact-details">
+
+        <div>
+          <small>Email</small>
+          hello@casamira.studio
+        </div>
+
+        <div>
+          <small>Phone</small>
+          +91 98765 43210
+        </div>
+
+        <div>
+          <small>Studio</small>
+          Ahmedabad · Gujarat · India
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <form class="contact-form" id="contactForm">
+
+      <div class="field">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" required>
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label>Project Type</label>
+
+        <select>
+          <option>Residential</option>
+          <option>Hospitality</option>
+          <option>Workspace</option>
+          <option>Renovation</option>
+        </select>
+
+      </div>
+
+      <div class="field">
+        <label>Tell us about your project</label>
+        <textarea placeholder="A few words about your space..."></textarea>
+      </div>
+
+      <button class="submit" type="submit">
+        Send Enquiry →
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-top">
+
+      <div class="footer-logo">
+        CASA <span>MIRA</span>
+      </div>
+
+      <p>
+        Interior architecture and design
+        for spaces with soul.
+      </p>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 CASA MIRA Studio</span>
+      <span>Interior Architecture · India</span>
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /* PROJECT FILTER */
+
+    const filters = document.querySelectorAll(".filter");
+    const projects = document.querySelectorAll(".project");
+
+    filters.forEach(filter => {
+
+      filter.addEventListener("click", () => {
+
+        filters.forEach(f => f.classList.remove("active"));
+        filter.classList.add("active");
+
+        const selected = filter.dataset.filter;
+
+        projects.forEach(project => {
+
+          if (
+            selected === "all" ||
+            project.dataset.category === selected
+          ) {
+            project.style.display = "";
+          } else {
+            project.style.display = "none";
+          }
+
+        });
+
+      });
+
+    });
+
+
+    /* BEFORE / AFTER SLIDER */
+
+    const comparison = document.getElementById("comparison");
+    const after = document.getElementById("after");
+    const line = document.getElementById("sliderLine");
+    const button = document.getElementById("sliderButton");
+
+    let dragging = false;
+
+    function updateSlider(x) {
+
+      const rect = comparison.getBoundingClientRect();
+
+      let position = ((x - rect.left) / rect.width) * 100;
+
+      position = Math.max(5, Math.min(95, position));
+
+      after.style.clipPath = `inset(0 0 0 ${position}%)`;
+      line.style.left = position + "%";
+      button.style.left = position + "%";
+    }
+
+    comparison.addEventListener("pointerdown", e => {
+      dragging = true;
+      comparison.setPointerCapture(e.pointerId);
+      updateSlider(e.clientX);
+    });
+
+    comparison.addEventListener("pointermove", e => {
+
+      if (!dragging) return;
+
+      updateSlider(e.clientX);
+
+    });
+
+    comparison.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+
+    /* CONTACT FORM */
+
+    document
+      .getElementById("contactForm")
+      .addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        const button = this.querySelector(".submit");
+
+        button.textContent = "Thank you — we'll be in touch.";
+        button.style.background = "#777a59";
+
+        this.reset();
+
+      });
+
+
+    /* IMAGE REVEAL */
+
+    const revealElements = document.querySelectorAll(
+      ".project, .intro-photo, .step, .contact-form"
+    );
+
+    const observer = new IntersectionObserver(
+      entries => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+
+          }
+
+        });
+
+      },
+      {
+        threshold: .12
+      }
+    );
+
+    revealElements.forEach(el => {
+
+      el.style.opacity = "0";
+      el.style.transform = "translateY(25px)";
+      el.style.transition =
+        "opacity .8s ease, transform .8s ease";
+
+      observer.observe(el);
+
+    });
+
+  </script>
+
+</body>
+</html>
