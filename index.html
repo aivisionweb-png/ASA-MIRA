@@ -923,7 +923,12 @@ h1 em{font-style:italic;color:var(--terracotta)}
 .projects{padding:15vw 8vw}.project-card,.project{transition:transform .7s}.project-image{filter:saturate(.6);transition:filter .6s,transform .8s}.project:hover .project-image{filter:saturate(.95);transform:scale(1.02)}
 .process{background:#e2d6c5}.contact{background:var(--brown);color:var(--paper)}
 @media(max-width:800px){.hero{min-height:110vh;padding:120px 7vw 0}.hero-image-wrap{left:0;right:0;height:44vh}.intro{grid-template-columns:1fr;gap:45px}}
-</style></head>
+</style><style id="ks-visibility-fix">
+/* FINAL VISIBILITY FIX — content must never depend on a missing reveal observer */
+.reveal{opacity:1!important;transform:none!important;filter:none!important;visibility:visible!important}
+@media(max-width:800px){.reveal{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
 
 <body>
 
